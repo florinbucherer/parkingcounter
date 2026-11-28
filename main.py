@@ -5,6 +5,8 @@ from htmlUI import WebUI                   # Import UI
 from logui import LogUI                   # Import second UI (log file)
 from counter import PCounter
 
+# Creates the counter, the UIs and the sensor, connects them and runs the main loop
+# until the first UI stops (exit button) or Ctrl+C is pressed.
 def main():
     events = []                           # shared list to queue events like car in or car out: sensor appends, main removes
 
@@ -12,6 +14,8 @@ def main():
     UIs = [WebUI(counter.values), LogUI(counter.values, "parkingcounter.log")]  # Every UI gets the dictionary of the counter, so all UIs work on the same numbers (the user can change them in any UI). The first UI in the list is the main UI: it asks the user for capacity and start occupied and decides when the program ends (UIs[0].running). All other UIs are independent and can be added or removed.
     sensor = VehicleSensor(events)         # sensor knows nothing about the UI or the counter, it just detects cars and appends events to the list
 
+    # The UIs start first. WebUI.start() only returns after the settings were entered,
+    # so no car is counted before capacity and start value are known.
     for ui in UIs:
         ui.start()
     sensor.start()

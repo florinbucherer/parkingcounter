@@ -68,11 +68,14 @@ class Handler(BaseHTTPRequestHandler):
         pass   # the page asks /status every 0.5 s, do not print every request to the console
 
 
+# The UI in the browser: starts the web server and passes the numbers between main and the Handler.
 class WebUI(IUI):
-    _server = None
+    _server = None    # the running HTTPServer, None before start() and after stop()
 
+    # Blocks until the user has pressed Start on the web page.
     def start(self):
         # Start the web server in its own thread so the program does not get stuck.
+        # "0.0.0.0": reachable from other devices in the network, port 8000
         self._server = HTTPServer(("0.0.0.0", 8000), Handler)
         threading.Thread(target=self._server.serve_forever, daemon=True).start()
 
@@ -87,6 +90,7 @@ class WebUI(IUI):
         self.values["capacity"] = total
         self.values["occupied"] = occupied_at_start
 
+    # Called by main in every loop: store the numbers for /status and react to the exit button.
     def show(self, occupied, free_now):
         global free, total
         free = free_now   # just remember it, the browser fetches the number itself
@@ -94,6 +98,7 @@ class WebUI(IUI):
         if exit_requested:
             self.running = False   # main.py stops its loop, then stops the sensor and the UI
 
+    # Shut down the web server.
     def stop(self):
         if self._server is not None:   # release port 8000
             self._server.shutdown()

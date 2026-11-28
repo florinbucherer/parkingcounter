@@ -11,10 +11,12 @@ class ConsoleUI(IUI):
     capacity, or type q to quit the program.
     """
 
+    # _last remembers what was printed last
     def __init__(self, values: dict):
         super().__init__(values)
         self._last = None
 
+    # Ask for the start values, then read further input in a background thread.
     def start(self):
         # the defaults in the questions are the current numbers of the counter
         capacity = self._ask("Number of parking spaces", self.values["capacity"], minimum=1)
@@ -54,6 +56,7 @@ class ConsoleUI(IUI):
             return None
         return value if value >= minimum else None
 
+    # Print one line, but only if occupied, free or capacity changed.
     def show(self, occupied: int, free: int):
         capacity = self.values["capacity"]
         state = (occupied, free, capacity)
@@ -63,6 +66,7 @@ class ConsoleUI(IUI):
         full = "  -> FULL" if free == 0 else ""
         print(f"Free: {free:3d} | Occupied: {occupied:3d} / {capacity}{full}")
 
+    # Runs in its own thread: a number changes the capacity, q/quit/exit ends the program.
     def _read_input(self):
         while True:
             try:

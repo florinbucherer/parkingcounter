@@ -18,6 +18,7 @@ class IUI(ABC):
         # The dictionary of the counter. It is required on purpose: a UI that forgets to pass it
         # on to super().__init__(values) fails at once and does not silently work on empty numbers.
         self.values = values
+        # main ends the program when the first UI sets running to False
         self.running = True
 
     @abstractmethod
@@ -28,6 +29,8 @@ class IUI(ABC):
         """
         self.values["capacity"] = int(input("Capacity of the parking lot : "))
 
+    # Called by main about every 0.1 s, also when nothing has changed.
+    # The print is only a simple default, every subclass has to write its own show().
     @abstractmethod
     def show(self, occupied: int, free: int):
         print(f"Occupied : {occupied} | Free : {free}")
