@@ -76,8 +76,7 @@ To set up the project locally, follow these steps:
 ### 3.1 Warnings in the Console (TensorFlow)
 When the program starts, the console fills with many warnings and info messages, for example about deprecated functions, about CPU instructions or about a missing graphics card (GPU / CUDA). They are printed by **TensorFlow**, which loads the appearance model of the tracker (`config/mars-small128.pb`), and **not** by our code. **They can be ignored** as long as the camera window "Vehicle Detection" appears (see chapter 3).
 
-An error would be something different: a message with `Traceback` and a text like `Could not open video source` means that the camera does not work. The web page then keeps running, but no cars are counted.
----
+An error would be something different: a message with `Traceback` and a text like `Could not open video source` means that the camera does not work. The web page then keeps running, but no cars are counted. 
 
 ## 4. Release Plan with Expansion Stages
 -   **Sprint 0:**
