@@ -47,12 +47,27 @@ Where to install the webcam ?
 
 ## 2.2 Build Instructions
 To set up the project locally, follow these steps:
-1.  **Clone the repository:** `git clone https://github.com/florinbucherer/parkingcounter`
-2.  **Create a virtual environment:** `python -m venv venv`
-3.  **Install dependencies:** `pip install -r requirements.txt`
-4.  **Follow the User Guide** (see chapter 3)
-
-
+1. Clone the repository and enter the folder:
+   ```
+   git clone https://github.com/florinbucherer/parkingcounter
+   cd parkingcounter
+   ```
+2. Create a virtual environment:
+   ```
+   python -m venv venv
+   ```
+3. Activate it:
+   - Windows (PowerShell or VS-Code Terminal): `venv\Scripts\Activate.ps1`
+   - Windows (cmd): `venv\Scripts\activate.bat`
+4. Install dependencies:
+   ```
+   pip install -r requirements.txt
+   ```
+5. Start the application:
+   ```
+   python main.py
+   ```
+6. Follow the User Guide (see chapter 3).
 
 ---
 
